@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "3bca0b229525bd3bb6bc7e7aabee5b767226ced6d2c06afb57f06105e8cf51ca",
-      "source": {
-        "revision": "402524f884ff0a7c1ef7d3a6c33fb829a3455769",
-        "path": "README.md",
-        "sha256": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b",
-        "authors": [
-          "A. Brace",
-          "David E. Daykin"
-        ],
-        "locator": "Section 1, Theorem 1.1 and equation (1.3), page 1",
-        "prior_credit": "A. Brace and David E. Daykin supplied the cited finite set covering theorem."
-      },
       "reading": {
         "en": {
           "statement": "If no $r$ chosen members cover the ground set, with $r\\ge 2$, and the family is covering, its size is at most $(r+2)2^n/2^{r+1}$.",
@@ -36,7 +23,44 @@
           "title": "覆盖并集族的 Brace–Daykin 大小上界",
           "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+        "correspondence": {
+          "conclusion": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+          "correspondence": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+          "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+          "hypotheses": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+          "reviewer": "site-review-XVxYJfdnewrZd3uL2SSqZh33pur5wTzWsTi6YBFaY4Q",
+          "scope": "Section 1, Theorem 1.1 and equation (1.3), page 1",
+          "source_statement": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality."
+        },
+        "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+        "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+        "evidence": {
+          "audit_sha256": "a9238685e098300dc9602161bd6cb0a3511c5cf5c0cae1a831356dfa29d53a8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c51352a647c6695ae3ab99af6aa6f8bc1e8d229128f9d5ca6e911e08355902a4"
+        },
+        "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+        "preparer": "site-publication-402524f884ff0a7c1ef7d3a6c33fb829a3455769",
+        "reviewer": "site-review-XVxYJfdnewrZd3uL2SSqZh33pur5wTzWsTi6YBFaY4Q",
+        "source_sha256": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b",
+        "target_digest": "3bca0b229525bd3bb6bc7e7aabee5b767226ced6d2c06afb57f06105e8cf51ca"
+      },
+      "source": {
+        "authors": [
+          "A. Brace",
+          "David E. Daykin"
+        ],
+        "locator": "Section 1, Theorem 1.1 and equation (1.3), page 1",
+        "path": "README.md",
+        "prior_credit": "A. Brace and David E. Daykin supplied the cited finite set covering theorem.",
+        "revision": "402524f884ff0a7c1ef7d3a6c33fb829a3455769",
+        "sha256": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b"
+      },
+      "state": "ready",
+      "target_digest": "3bca0b229525bd3bb6bc7e7aabee5b767226ced6d2c06afb57f06105e8cf51ca"
     }
   }
 }
