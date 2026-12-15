@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At arity two the coefficient is one half, as stated after equation one dot three.",
+      "clause": "source-result",
+      "conclusion": "Multiplying the rational upper bound for the family size by the positive power of two gives exactly the natural inequality.",
+      "definitions": "Covering requires every point to occur, and a tuple of chosen sets can repeat family members.",
+      "dependencies": "Finset biUnion represents the union of the indexed choices, and natural exponentiation clears the denominator.",
+      "hypotheses": "Both the covering premise and the deficit of at least one for the union of every r choices are imposed.",
+      "nonvacuity": "For ground-set size r plus one the family consisting of the empty set and the singletons attains equality.",
+      "quantifiers": "The ground set is nonempty, the arity is at least two, and the family ranges over distinct subsets.",
+      "scope_and_credit": "The arXiv paper attributes this recalled theorem to Brace and Daykin. The original article is listed in its references.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c51352a647c6695ae3ab99af6aa6f8bc1e8d229128f9d5ca6e911e08355902a4",
+  "repository": "lean4human/L4H-20261215-013600-8DB8-BraceDaykinSizeBound",
+  "reviewer_operation": "site-review-XVxYJfdnewrZd3uL2SSqZh33pur5wTzWsTi6YBFaY4Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim at Section 1, Theorem 1.1 and equation (1.3), page 1 against the frozen source and its definitions. The scaled size inequality matches the arXiv restatement, including repeated choices.",
+  "source_digest": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b",
+  "target_id": "proposition"
+}
