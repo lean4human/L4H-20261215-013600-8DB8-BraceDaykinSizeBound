@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 1.1 (Brace and Daykin [ BD ] ) . Suppose that $\\mathcal{F}\\subset 2^{X}$ is $r$ -wise union and covering. Then $|\\mathcal{F}|\\leq\\frac{r+2}{2^{r+1}}\\,2^{n}.$ (1.3)",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n r : ℕ, 1 ≤ n → 2 ≤ r → ∀ F : Family n,\n    covering F → unionDeficitAtLeast F r 1 →\n    2 ^ (r + 1) * F.card ≤ (r + 2) * 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-402524f884ff0a7c1ef7d3a6c33fb829a3455769",
+  "reading": {
+    "en": {
+      "contribution": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+      "credit": "A. Brace and David E. Daykin supplied the cited finite set covering theorem.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "If no $r$ chosen members cover the ground set, with $r\\ge 2$, and the family is covering, its size is at most $(r+2)2^n/2^{r+1}$.",
+      "title": "The Brace–Daykin size bound for covering union families"
+    },
+    "zh": {
+      "contribution": "形式命题写出覆盖和多重并集的条件，并用整数缩放表达族大小的上界。",
+      "credit": "此集合覆盖定理出自 A. Brace 与 David E. Daykin。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "若集合族覆盖全集且任取 $r\\ge 2$ 个成员的并集均不等于全集，则族的大小至多为 $(r+2)2^n/2^{r+1}$。",
+      "title": "覆盖并集族的 Brace–Daykin 大小上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DB8-BraceDaykinSizeBound",
+  "review_scope": {
+    "boundary_cases": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+    "correspondence": {
+      "conclusion": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+      "correspondence": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+      "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+      "hypotheses": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality.",
+      "reviewer": "site-review-XVxYJfdnewrZd3uL2SSqZh33pur5wTzWsTi6YBFaY4Q",
+      "scope": "Section 1, Theorem 1.1 and equation (1.3), page 1",
+      "source_statement": "The finite union deficit encodes failure to cover. Moving the positive denominator to the left gives the natural-number inequality."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+    "preparer": "site-publication-402524f884ff0a7c1ef7d3a6c33fb829a3455769",
+    "reviewer": "site-review-XVxYJfdnewrZd3uL2SSqZh33pur5wTzWsTi6YBFaY4Q",
+    "source_sha256": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b",
+    "target_digest": "3bca0b229525bd3bb6bc7e7aabee5b767226ced6d2c06afb57f06105e8cf51ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Brace",
+      "David E. Daykin"
+    ],
+    "locator": "Section 1, Theorem 1.1 and equation (1.3), page 1",
+    "path": "README.md",
+    "prior_credit": "A. Brace and David E. Daykin supplied the cited finite set covering theorem.",
+    "revision": "402524f884ff0a7c1ef7d3a6c33fb829a3455769",
+    "sha256": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b"
+  },
+  "source_digest": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b",
+  "sources": {
+    "README.md": {
+      "sha256": "36380d203795f8ce97d0854b26a595938696ab8a5115aee22bbaeeaa7275a73b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef covering {n : ℕ} (F : Family n) : Prop :=\n  ∀ x : Fin n, ∃ A ∈ F, x ∈ A\n\ndef unionDeficitAtLeast {n : ℕ} (F : Family n) (r d : ℕ) : Prop :=\n  ∀ A : Fin r → Finset (Fin n), (∀ i, A i ∈ F) →\n    ((Finset.univ.biUnion A).card : ℕ) + d ≤ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n r : ℕ, 1 ≤ n → 2 ≤ r → ∀ F : Family n,\n    covering F → unionDeficitAtLeast F r 1 →\n    2 ^ (r + 1) * F.card ≤ (r + 2) * 2 ^ n\n",
+    "state": "preparing",
+    "target_digest": "3bca0b229525bd3bb6bc7e7aabee5b767226ced6d2c06afb57f06105e8cf51ca"
+  },
+  "target_id": "proposition"
+}
